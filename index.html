@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MvM Icons</title>
+		<link rel="icon" type="image/x-icon" href="content/mvmiconsicon.ico">
+		<style>
+			:root {
+				--accent-1: #2B2D2F;
+				--accent-2: #33302E;
+				--accent-3: #837968;
+				--accent-4: #F7EBC6;
+
+				--white:    #F7EBC6;
+				--crit:     #00CFEC;
+				--red:      #C01C00;
+
+				--border-radius: 12px
+			}
+			* {
+				color: var(--accent-4);
+				font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+			}
+            body {
+                background: var(--accent-1);
+            }
+
+			.center {
+				display: flex;
+				margin-left: auto;
+				margin-right: auto;
+				max-width: 100%;
+			}
+            .panel {
+				border: 2px var(--accent-4) solid;
+                background: var(--accent-2);
+                border-radius: var(--border-radius);
+                box-shadow: 0 0 .75rem #000;
+                padding: 12px;
+            }
+			.container {
+				margin-left: auto;
+				margin-right: auto;
+				max-width: 1280px;
+			}
+			.grid-item {
+				align-items: center;
+				aspect-ratio: 1 / 1;
+				background-color: var(--white);
+				border-radius: 1rem;
+				display: flex;
+				justify-content: center;
+				overflow: hidden;
+				padding: .5rem;
+				position: relative;
+			}
+
+			#main-content {
+				padding-bottom: 2rem;
+				padding-top: 2rem;
+			}
+			#icon-grid {
+				display: grid;
+				gap: 2rem;
+				grid-template-columns: repeat(auto-fill, minmax(68px, 1fr));
+			}
+			#icon-search-input {
+				background-color: var(--accent-4);
+				border-radius: .5rem;
+				border: 0;
+				color: var(--accent-2);
+				margin-bottom: 1rem;
+				padding: .5rem;
+
+				display: flex;
+				margin-left: auto;
+				margin-right: auto;
+				width: 50%;
+			}
+		</style>
+	</head>
+    <body>
+		<div class="panel">
+			<img class="center" alt="TankExtensions" src="content/logo.png">
+		</div>
+		<div id="main-content">
+			<div class="container panel">
+				<div>
+					<input id="icon-search-input" type="text" placeholder="Search">
+				</div>
+
+				<div id="icon-grid"></div>
+
+				<div id="pagination-controls"></div>
+			</div>
+		</div>
+		<script src="content/mvmicons.js" defer></script>
+    </body>
+</html>
