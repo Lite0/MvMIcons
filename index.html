@@ -4,39 +4,83 @@
 		<title>MvM Icons</title>
 		<link rel="icon" type="image/x-icon" href="content/mvmiconsicon.ico">
 		<style>
+
+			@font-face {
+				src:url(content/tf2-secondary.woff2) format("woff2");
+				font-family:"TF2 Secondary";
+			}
+
+			@font-face {
+				src:url(content/tf2-build.woff2) format("woff2");
+				font-family:"TF2 Build";
+			}
+
 			:root {
-				--accent-1: #2B2D2F;
+				--accent-1: #252222;
 				--accent-2: #33302E;
-				--accent-3: #837968;
-				--accent-4: #F7EBC6;
+				--accent-3: #766B5E;
+				--accent-4: #ABA38A;
+				--accent-5: #F7EBC6;
+
+				--highlight: #B4B4B4;
 
 				--white:    #F7EBC6;
-				--crit:     #00CFEC;
 				--red:      #C01C00;
+				--crit-1:   #00CFEC;
+				--crit-2:   #009AC6;
+
+				--red-dark: #924738;
 
 				--border-radius: 12px
 			}
 			* {
-				color: var(--accent-4);
-				font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+				color: var(--accent-5);
+				font-family: 'TF2 Secondary', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 			}
-            body {
-                background: var(--accent-1);
-            }
 
+			body {
+				background: var(--accent-1);
+			}
+			input, input:focus {
+				outline: none;
+				border: none;
+			}
+			button {
+				border: none;
+			}
+			img, .unselectable {
+				-khtml-user-select: none;
+				-o-user-select: none;
+				-moz-user-select: none;
+				-webkit-user-select: none;
+				user-select: none;
+			}
+			::selection {
+				background: var(--highlight);
+				color: var(--accent-5);
+			}
+
+			.font-tf2build {
+				font-family: 'TF2 Build', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+			}
 			.center {
 				display: flex;
 				margin-left: auto;
 				margin-right: auto;
 				max-width: 100%;
+				justify-content: center;
+				align-items: center;
 			}
-            .panel {
-				border: 2px var(--accent-4) solid;
-                background: var(--accent-2);
-                border-radius: var(--border-radius);
-                box-shadow: 0 0 .75rem #000;
-                padding: 12px;
-            }
+			.center-align {
+				align-items: center;
+			}
+			.panel {
+				border: 2px var(--accent-5) solid;
+				background: var(--accent-2);
+				border-radius: var(--border-radius);
+				box-shadow: 0 0 .75rem #000;
+				padding: 12px;
+			}
 			.container {
 				margin-left: auto;
 				margin-right: auto;
@@ -49,11 +93,88 @@
 				border-radius: 1rem;
 				display: flex;
 				justify-content: center;
-				overflow: hidden;
-				padding: .5rem;
 				position: relative;
 			}
+			.grid-item-giant {
+				background-color: var(--red);
+			}
+			.grid-item-crit {
+				outline: thick solid;
+				outline-color: var(--crit-1);
+ 				animation: critical 0.4s step-end infinite;
+			}
+			.grid-icon {
+				max-width: 64px;
+				max-height: 64px;
+			}
+			.grid-overlay {
+				background-color: #000000bb;
+				border-radius: 1rem;
+				position: absolute;
+				display: none;
+				justify-content: center;
+				align-items: center;
+				height: 100%;
+				width: 100%;
+			}
+			.grid-item:hover .grid-overlay {
+				display: flex;
+			}
+			.grid-overlay .tooltip {
+				text-align: center;
+				padding: .25rem;
+				position: absolute;
+				z-index: 1;
+			}
+			.grid-overlay .tooltip-upper {
+				bottom: 110%;
+			}
+			.grid-overlay .tooltip-lower {
+				top: 110%;
+			}
+			.grid-overlay .download-button {
+				background-color: var(--accent-3);
+				border-radius: .5rem;
+				height: 45%;
+				width: 45%;
+				padding: .5rem;
+			}
+			.grid-overlay .download-button:hover {
+				background-color: var(--red-dark);
+			}
+			.grid-overlay .download-icon {
+				fill: var(--accent-5);
+				height: 100%;
+				width: 100%;
+			}
+			.grid-overlay .artist-icon {
+				fill: var(--accent-5);
+				width: .75rem;
+			}
+			.pagination-button {
+				margin: 1rem 5px 0px 5px;
+				height: 50%;
+				min-width: 64px;
+				min-height: 32px;
+				border-radius: .75rem;
+				background-color: var(--accent-3);
+				color: var(--accent-5);
+				font-size: x-large;
+			}
+			.pagination-button:hover:not(:disabled),
+			.pagination-button.active {
+				background-color: var(--red-dark);
+			}
+			.pagination-button:disabled {
+				cursor: not-allowed;
+				background-color: var(--accent-1);
+				color: var(--accent-3);
+			}
 
+			#title {
+				font-size: xx-large;
+				text-align: center;
+			}
 			#main-content {
 				padding-bottom: 2rem;
 				padding-top: 2rem;
@@ -63,36 +184,66 @@
 				gap: 2rem;
 				grid-template-columns: repeat(auto-fill, minmax(68px, 1fr));
 			}
-			#icon-search-input {
-				background-color: var(--accent-4);
-				border-radius: .5rem;
-				border: 0;
-				color: var(--accent-2);
+			#icon-header {
+				display: grid;
+				grid-template-columns: 1fr 50% 1fr;
+			}
+			#icon-switch-button {
+				font-size: large;
+				background-color: var(--accent-3);
+				color: var(--accent-5);
+				border-radius: .75rem;
 				margin-bottom: 1rem;
 				padding: .5rem;
+				width: 85%;
 
-				display: flex;
-				margin-left: auto;
-				margin-right: auto;
-				width: 50%;
+				overflow: hidden;
+				white-space: nowrap;
+				text-overflow: ellipsis;
+			}
+			#icon-switch-button:hover {
+				background-color: var(--red-dark);
+			}
+			#icon-search-input {
+				font-size: large;
+				background-color: var(--accent-5);
+				color: var(--accent-2);
+				border-radius: .75rem;
+				margin-bottom: 1rem;
+				padding: .5rem;
+			}
+			#page-input {
+				background-color: var(--accent-5);
+				color: var(--accent-2);
+				font-size: large;
+				text-align: center;
+				appearance: textfield;
+			}
+			#page-input::-webkit-outer-spin-button,
+			#page-input::-webkit-inner-spin-button {
+				display: none;
+			}
+
+			@keyframes critical {
+				50% {
+					outline-color: var(--crit-2);
+				}
 			}
 		</style>
 	</head>
-    <body>
-		<div class="panel">
-			<img class="center" alt="TankExtensions" src="content/logo.png">
-		</div>
+	<body>
+		<div class="font-tf2build panel unselectable" id="title">MvM Icons</div>
 		<div id="main-content">
 			<div class="container panel">
-				<div>
-					<input id="icon-search-input" type="text" placeholder="Search">
+				<div id="icon-header">
+					<button id="icon-switch-button" class="font-tf2build unselectable">SUBICONS</button>
+					<input id="icon-search-input" type="text" autocomplete="off" placeholder="Search">
 				</div>
-
 				<div id="icon-grid"></div>
-
-				<div id="pagination-controls"></div>
+				<div id="pagination-controls" class="center"></div>
 			</div>
 		</div>
+		<script src="content/mvmicons_icondata.js" defer></script>
 		<script src="content/mvmicons.js" defer></script>
-    </body>
+	</body>
 </html>
